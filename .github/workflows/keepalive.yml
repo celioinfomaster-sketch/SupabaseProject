@@ -1,0 +1,17 @@
+name: Supabase Keep Alive
+
+on:
+  schedule:
+    - cron: "0 0 */3 * *"   # a cada 3 dias
+  workflow_dispatch:
+
+jobs:
+  keepalive:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Call Supabase keep-alive endpoint
+        run: |
+          curl -X GET "$KEEPALIVE_URL"
+    env:
+      KEEPALIVE_URL: ${{ secrets.KEEPALIVE_URL }}
